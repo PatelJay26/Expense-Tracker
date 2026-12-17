@@ -1,4 +1,19 @@
+def load_expenses():
+    try:
+        with open("expenses.txt","r") as file:
+            for line in file:
+                name, amount = line.strip().split(",")
+                expenses.append({"name": name, "amount":float(amount)})
+
+    except FileNotFoundError:
+        pass
+
+def save_expenses():
+    with open("expenses.txt","w") as file:
+        for item in expenses:
+            file.write(item["name"]+","+str(item["amount"])+"\n")
 expenses = []
+load_expenses()
 
 while True:
     print("\nWelcome To Expense Tracker")
@@ -34,12 +49,3 @@ while True:
     else:
         print("invalid choice try again")
 
-def load_expenses():
-    try:
-        with open("expenses.txt","r") as file:
-            for line in file:
-                name, amount = line.strip().split(",")
-                expenses.append({"name": name, "amount":float(amount)})
-
-    except FileNotFoundError:
-        pass
