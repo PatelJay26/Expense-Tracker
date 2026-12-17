@@ -10,9 +10,13 @@ while True:
 
     if choice == "1":
         expense_name = input("Enter Expense Name:- ")
-        expense_amount=float(input("Enter Expense Amount:-"))
-        expenses.append({"name": expense_name, "amount":expense_amount})
-        print("Expense Added:)")
+        try: 
+            expense_amount=float(input("Enter Expense Amount:-"))
+            expenses.append({"name": expense_name, "amount":expense_amount})
+            save_expenses()
+            print("Expense Added:)")
+        except ValueError:
+            print("Plzz Enter A Numberr for the Amount")
 
     elif choice == "2":
         if len(expenses)== 0:
