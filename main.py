@@ -34,3 +34,12 @@ while True:
     else:
         print("invalid choice try again")
 
+def load_expenses():
+    try:
+        with open("expenses.txt","r") as file:
+            for line in file:
+                name, amount = line.strip().split(",")
+                expenses.append({"name": name, "amount":float(amount)})
+
+    except FileNotFoundError:
+        pass
