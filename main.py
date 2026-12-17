@@ -1,7 +1,32 @@
-print("Welcome To Expense Tracker")
-print("1. Add Expense")
-print("2. View Expense")
+expenses = []
 
-expense_name = input("Enter Expense Name: ")
-expense_amount=float(input("Enter Expense Amount:-"))
-print("Expense:", expense_name, "| Amount:", expense_amount)
+while True:
+    print("\nWelcome To Expense Tracker")
+    print("1. Add Expense")
+    print("2. View Expense")
+    print("3.Quit")
+    
+    choice= input("Choose an option:-")
+
+    if choice == "1":
+        expense_name = input("Enter Expense Name:- ")
+        expense_amount=float(input("Enter Expense Amount:-"))
+        expenses.append({"name": expense_name, "amount":expense_amount})
+        print("Expense Added:)")
+
+    elif choice == "2":
+        if len(expenses)== 0:
+            print("No Expenses yet")
+        else:
+            total=0
+            for item in expenses:
+                print(item["name"],"|",item["amount"])
+                total=total+item["amount"]
+            print("Total spent:-",total)
+
+    elif choice=="3":
+        print("Goodbyee!")
+        break
+    else:
+        print("invalid choice try again")
+
