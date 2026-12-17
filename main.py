@@ -2,7 +2,7 @@ def load_expenses():
     try:
         with open("expenses.txt","r") as file:
             for line in file:
-                name, amount = line.strip().split(",")
+                name, amount = line.strip().rsplit(",",1)
                 expenses.append({"name": name, "amount":float(amount)})
 
     except FileNotFoundError:
