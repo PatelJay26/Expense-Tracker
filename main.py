@@ -19,7 +19,9 @@ while True:
     print("\nWelcome To Expense Tracker")
     print("1. Add Expense")
     print("2. View Expense")
-    print("3.Quit")
+    print("3. Delate Expense")
+    print("4. Highest Expense")
+    print("5.Quit")
     
     choice= input("Choose an option:-")
 
@@ -42,10 +44,35 @@ while True:
                 print(item["name"],"|",item["amount"])
                 total=total+item["amount"]
             print("Total spent:-",total)
+    
+    elif choice == "3":
+        if len(expenses)==0:
+            print("No expenses To delate")
+        else:
+            for number, item in enumerate(expenses, start=1):
+                print(number,",", item["name"],"|",item["amount"])
+            try:
+                delate_number=int(input("enter Number To Delate :-"))
+                if 1<= delate_number<=len(expenses):
+                    removed=expenses.pop(delate_number-1)
+                    save_expenses()
+                    print("Delated",removed["name"])
+                else:
+                    print("Thst Number is not in the list")
+            except ValueError:
+                print("Plzzz Enter The Number")
 
-    elif choice=="3":
+    elif choice == "4":
+        if len(expenses) == 0:
+            print("No Expenses yet")
+        else:
+            highest = max(expenses, key=lambda item: item["amount"])
+            print("Highest expense:", highest["name"], "|", highest["amount"])
+    
+    elif choice=="5":
         print("Goodbyee!")
         break
+    
     else:
         print("invalid choice try again")
 
